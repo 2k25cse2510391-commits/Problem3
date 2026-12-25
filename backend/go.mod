@@ -1,4 +1,4 @@
-module github.com/vishal567vicky-ctrl/medislot-clinic
+module github.com/mantrastra-567/medislot-clinic
 
 go 1.24.0
 
