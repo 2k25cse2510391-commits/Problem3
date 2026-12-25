@@ -13,14 +13,18 @@ export default function UsersPage({ currentAdmin }) {
   const load = () => api.get("/admin/users").then((r) => setUsers(r.data?.data || [])).catch(() => setUsers([]));
   useEffect(() => { load(); }, []);
 
-  // Bug F06a: Case-sensitive search that ignores userCode.
+  const query = search.trim().toLowerCase();
   const filtered = users.filter((u) => {
-    if (!search) return true;
-    return u.name?.includes(search) || u.email?.includes(search);
+    if (!query) return true;
+    return (
+      u.name?.toLowerCase().includes(query) ||
+      u.email?.toLowerCase().includes(query) ||
+      u.userCode?.toLowerCase().includes(query)
+    );
   });
 
-  // Bug F06b: Does not clear previous user's generated temp password when opening modal for another user.
   const openReset = (u) => {
+    setResetPw("");
     setResetUser(u);
   };
 
